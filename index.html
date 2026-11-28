@@ -40,15 +40,15 @@
             <span class="action-icon theme-icon"><img src="assets/theme.svg" alt=""></span>
             <span>Theme</span>
           </button>
-          <button class="quick-action" type="button" data-export>
+          <button class="quick-action" type="button" data-export aria-label="Export transactions as PDF">
             <span class="action-icon export-icon"><img src="assets/export.svg" alt=""></span>
-            <span>Export</span>
+            <span>Export PDF</span>
           </button>
         </nav>
       </header>
 
       <div class="greeting" aria-label="Welcome and today's date">
-        <p>Hey there, <span data-profile-name>[Name]</span>!</p>
+        <p>Hey there, <span data-profile-name>friend</span>!</p>
         <time data-current-date></time>
       </div>
 
@@ -82,81 +82,40 @@
 
         <a class="money-card savings-card" href="savings.html" aria-label="Open savings">
           <span class="card-heading savings-heading">
-            <span class="balance" data-money-amount="645" data-money-base="USD">$645.00</span>
+            <span class="balance">₹0.00</span>
             <span class="heading-title savings-title">
               <img class="heading-icon savings-mark" src="assets/savings-icon.svg" alt="">
               <span class="card-title">Savings</span>
             </span>
           </span>
           <span class="card-body savings-body">
-            <span class="goal">
-              <span class="goal-label"><strong>Emergency Ramen Fund</strong><span><span data-money-amount="240">$240.00</span> / <span data-money-amount="300">$300.00</span></span></span>
-              <span class="progress"><span class="progress-green" style="width: 80%"></span></span>
-            </span>
-            <span class="goal">
-              <span class="goal-label"><strong>Spring Break Flight</strong><span><span data-money-amount="185">$185.00</span> / <span data-money-amount="400">$400.00</span></span></span>
-              <span class="progress"><span class="progress-gold" style="width: 46%"></span></span>
-            </span>
-            <span class="goal">
-              <span class="goal-label"><strong>Laptop Repair Stash</strong><span><span data-money-amount="220">$220.00</span> / <span data-money-amount="250">$250.00</span></span></span>
-              <span class="progress"><span class="progress-green" style="width: 88%"></span></span>
-            </span>
+            <span class="dashboard-empty-state">No savings goals yet.</span>
           </span>
         </a>
 
         <a class="money-card bills-card" href="bills.html" aria-label="Open bills">
           <span class="card-heading bills-heading">
-            <span class="due-pill">2 due soon</span>
+            <span class="due-pill">0 due soon</span>
             <span class="heading-title bills-title">
               <img class="section-icon" src="assets/bills-icon.svg" alt="">
               <span class="card-title">Bills</span>
             </span>
           </span>
           <span class="card-body bill-list">
-            <span class="bill-row">
-              <span><strong>Shared Apt Rent (Split)</strong><small>Due Dec 1 · Auto-split</small></span>
-              <strong data-money-amount="540">$540.00</strong>
-            </span>
-            <span class="bill-row">
-              <span><strong>Campus Wi-Fi Split</strong><small>Due Nov 29</small></span>
-              <strong data-money-amount="24.5">$24.50</strong>
-            </span>
-            <span class="bill-row paid-bill">
-              <span><strong>Spotify + Hulu Student</strong><small>Paid Nov 18</small></span>
-              <strong data-money-amount="5.99">$5.99</strong>
-            </span>
+            <span class="dashboard-empty-state">No bills yet.</span>
           </span>
         </a>
 
         <a class="money-card transactions-card" href="transactions.html" aria-label="Open transactions">
           <span class="card-heading transactions-heading">
-            <span class="date-range">Nov 24–27</span>
+            <span class="date-range">Today</span>
             <span class="transactions-title">
               <img class="heading-icon" src="assets/transactions-icon.svg" alt="">
               <span class="card-title">Transactions</span>
             </span>
           </span>
           <span class="card-body transaction-list" data-dashboard-transactions>
-            <span class="transaction-row" data-transaction-date="2026-11-27">
-              <span class="transaction-icon"><img src="assets/coffee-icon.svg" alt=""></span>
-              <span class="transaction-copy"><strong>Campus Coffee Cart</strong><small>Nov 27 · Food &amp; Drink</small></span>
-              <strong class="amount negative" data-money-amount="-4.75" data-money-sign="true">−$4.75</strong>
-            </span>
-            <span class="transaction-row" data-transaction-date="2026-11-26">
-              <span class="transaction-icon yellow"><img src="assets/tutoring-icon.svg" alt=""></span>
-              <span class="transaction-copy"><strong>Math Tutoring Shift</strong><small>Nov 26 · Income</small></span>
-              <strong class="amount positive" data-money-amount="95" data-money-sign="true">+$95.00</strong>
-            </span>
-            <span class="transaction-row" data-transaction-date="2026-11-25">
-              <span class="transaction-icon"><img src="assets/textbook-icon.svg" alt=""></span>
-              <span class="transaction-copy"><strong>Chegg Textbook Rental</strong><small>Nov 25 · Books</small></span>
-              <strong class="amount negative" data-money-amount="-34.5" data-money-sign="true">−$34.50</strong>
-            </span>
-            <span class="transaction-row" data-transaction-date="2026-11-24">
-              <span class="transaction-icon"><img src="assets/groceries-icon.svg" alt=""></span>
-              <span class="transaction-copy"><strong>Trader Joe's Grocery Run</strong><small>Nov 24 · Groceries</small></span>
-              <strong class="amount negative" data-money-amount="-42.18" data-money-sign="true">−$42.18</strong>
-            </span>
+            <span class="dashboard-empty-state">No transactions on this date.</span>
           </span>
         </a>
 
@@ -172,11 +131,8 @@
           </span>
           <span class="card-body advice-body">
             <span class="advice-note" data-dashboard-advice-react-root>
-              <small>Based on your spending</small>
-              <strong class="advice-category">Earn · Build on tutoring</strong>
-              <strong>Tutoring brought in <span data-money-amount="95">$95.00</span>.<br>Try another campus shift.</strong>
-              <strong class="advice-category">Save · Pay yourself first</strong>
-              <strong>Put <span data-money-amount="10">$10.00</span> from your next payment toward your flight fund.</strong>
+              <small>Based on your activity</small>
+              <strong>No recent activity. Add transactions to get personalized advice.</strong>
             </span>
             <span class="advice-scrollbar" aria-hidden="true"><span></span></span>
           </span>

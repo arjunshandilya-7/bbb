@@ -2788,25 +2788,27 @@ button {
   box-sizing: border-box;
   margin: 0;
   padding-left: 190px;
-  color: var(--paper);
-  font-family: "Bungee", sans-serif;
-  font-size: 136px;
-  font-weight: 400;
-  letter-spacing: -13px;
-  line-height: 1;
   white-space: nowrap;
   transform: scale(var(--transactions-wordmark-scale, 1));
   transform-origin: top left;
 }
 
 .transactions-wordmark span {
-  -webkit-text-stroke: 4px var(--ink);
-  paint-order: stroke fill;
-  text-shadow: 6px 6px 0 var(--ink);
+  display: block;
+  flex: 0 0 auto;
+  height: 100px;
+  margin-left: -1px;
 }
 
-.transactions-wordmark-accent {
-  color: var(--gold);
+.transactions-wordmark span:first-child {
+  margin-left: 0;
+}
+
+.transactions-wordmark img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
 }
 
 .transactions-dashboard {
@@ -3513,9 +3515,6 @@ button {
   min-height: 100vh;
   margin: 0 auto;
   padding: 24px 0 40px;
-  background-image:
-    linear-gradient(90deg, rgba(241, 239, 234, 0.09) 3.5714%, transparent 3.5714%),
-    linear-gradient(180deg, rgba(241, 239, 234, 0.09) 3.5714%, transparent 3.5714%);
 }
 
 .bills-header {

@@ -14,7 +14,7 @@ window.BrokeBrilliantCurrency = (() => {
     const stored = window.localStorage.getItem(settingsKey);
 
     if (stored === null) {
-      return "USD";
+      return "INR";
     }
 
     try {
@@ -25,7 +25,7 @@ window.BrokeBrilliantCurrency = (() => {
       throw new Error("Saved currency preference is invalid.");
     } catch (error) {
       console.error("Could not read the saved currency preference.", error);
-      return "USD";
+      return "INR";
     }
   }
 
@@ -83,6 +83,10 @@ window.BrokeBrilliantCurrency = (() => {
 
     if (fromCurrency === toCurrency) {
       return amount;
+    }
+
+    if (amount === 0) {
+      return 0;
     }
 
     if (!rateData) {
@@ -319,29 +323,182 @@ const exportButton = document.querySelector("[data-export]");
 
 if (exportButton) {
   exportButton.addEventListener("click", () => {
-    const budget = {
-      balance: 645,
-      savings: [
-        { name: "Emergency Ramen Fund", saved: 240, target: 300 },
-        { name: "Spring Break Flight", saved: 185, target: 400 },
-        { name: "Laptop Repair Stash", saved: 220, target: 250 },
-      ],
-      bills: [
-        { name: "Shared Apt Rent (Split)", amount: 540, due: "Dec 1" },
-        { name: "Campus Wi-Fi Split", amount: 24.5, due: "Nov 29" },
-        { name: "Spotify + Hulu Student", amount: 5.99, status: "Paid Nov 18" },
-      ],
-    };
-    const file = new Blob([JSON.stringify(budget, null, 2)], {
-      type: "application/json",
-    });
-    const fileUrl = URL.createObjectURL(file);
-    const download = document.createElement("a");
+    try {
+      const categories = {
+        food: "Food & Drink",
+        income: "Income",
+        books: "Books",
+        groceries: "Groceries",
+        other: "Other",
+      };
+      const stored = window.localStorage.getItem("broke-but-brilliant.transactions.v1");
+      const transactions = stored === null ? [] : JSON.parse(stored);
+      const isValidTransaction = (transaction) => Boolean(
+        transaction &&
+          typeof transaction.id === "string" &&
+          typeof transaction.description === "string" &&
+          transaction.description.trim() &&
+          Object.prototype.hasOwnProperty.call(categories, transaction.category) &&
+          Number.isFinite(transaction.amount) &&
+          transaction.amount !== 0 &&
+          typeof transaction.date === "string" &&
+          Number.isFinite(Date.parse(`${transaction.date}T12:00:00`)) &&
+          (transaction.enteredAmount === undefined || Number.isFinite(transaction.enteredAmount)) &&
+          (transaction.enteredCurrency === undefined || ["USD", "INR", "EUR", "GBP"].includes(transaction.enteredCurrency)),
+      );
 
-    download.href = fileUrl;
-    download.download = "broke-but-brilliant-budget.json";
-    download.click();
-    window.setTimeout(() => URL.revokeObjectURL(fileUrl), 0);
+      if (!Array.isArray(transactions) || !transactions.every(isValidTransaction)) {
+        throw new Error("Stored transaction data has an invalid format.");
+      }
+
+      const printWindow = window.open("", "_blank");
+
+      if (!printWindow) {
+        window.alert("Allow pop-ups for this site to export transactions as a PDF.");
+        return;
+      }
+
+      const reportDocument = printWindow.document;
+      reportDocument.open();
+      reportDocument.write(
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Transactions — Broke But Brilliant</title></head><body></body></html>",
+      );
+      reportDocument.close();
+
+      const style = reportDocument.createElement("style");
+      style.textContent = `
+        @page { margin: 18mm; }
+        * { box-sizing: border-box; }
+        body { color: #23332d; font: 14px/1.5 Arial, sans-serif; margin: 0 auto; max-width: 1000px; padding: 32px; }
+        h1 { font-size: 28px; margin: 0; }
+        .report-subtitle { color: #64736d; margin: 4px 0 24px; }
+        .report-meta { color: #53635c; margin: 0 0 16px; }
+        table { border-collapse: collapse; width: 100%; }
+        thead { display: table-header-group; }
+        tbody tr { break-inside: avoid; }
+        th, td { border-bottom: 1px solid #dce3df; padding: 10px 8px; text-align: left; vertical-align: top; }
+        th { background: #f1f5f2; color: #40534a; font-size: 12px; text-transform: uppercase; }
+        .amount { text-align: right; white-space: nowrap; }
+        .empty { background: #f7f9f8; border-radius: 8px; color: #53635c; padding: 18px; }
+        .print-actions { margin-top: 24px; }
+        button { background: #2c443e; border: 0; border-radius: 6px; color: white; cursor: pointer; font: inherit; padding: 10px 16px; }
+        @media print { body { max-width: none; padding: 0; } .print-actions { display: none; } }
+      `;
+      reportDocument.head.append(style);
+
+      const heading = reportDocument.createElement("h1");
+      heading.textContent = "Transactions";
+      const subtitle = reportDocument.createElement("p");
+      subtitle.className = "report-subtitle";
+      subtitle.textContent = "Broke But Brilliant";
+      const meta = reportDocument.createElement("p");
+      meta.className = "report-meta";
+      meta.textContent = `${transactions.length} transaction${transactions.length === 1 ? "" : "s"} · Generated ${new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(new Date())}`;
+      reportDocument.body.append(heading, subtitle, meta);
+
+      if (transactions.length === 0) {
+        const emptyMessage = reportDocument.createElement("p");
+        emptyMessage.className = "empty";
+        emptyMessage.textContent = "No transactions have been recorded yet.";
+        reportDocument.body.append(emptyMessage);
+      } else {
+        const table = reportDocument.createElement("table");
+        const tableHead = reportDocument.createElement("thead");
+        const headerRow = reportDocument.createElement("tr");
+        ["Date", "Description", "Category", "Amount"].forEach((label) => {
+          const cell = reportDocument.createElement("th");
+          cell.textContent = label;
+          if (label === "Amount") {
+            cell.className = "amount";
+          }
+          headerRow.append(cell);
+        });
+        tableHead.append(headerRow);
+        const tableBody = reportDocument.createElement("tbody");
+        const selectedCurrency = window.BrokeBrilliantCurrency.getCurrency();
+
+        function formatAmount(transaction) {
+          const sign = transaction.amount > 0 ? "+" : "−";
+
+          if (
+            transaction.enteredCurrency === selectedCurrency &&
+            Number.isFinite(transaction.enteredAmount)
+          ) {
+            return `${sign}${window.BrokeBrilliantCurrency.format(
+              Math.abs(transaction.enteredAmount),
+              transaction.enteredCurrency,
+            )}`;
+          }
+
+          const converted = window.BrokeBrilliantCurrency.format(
+            Math.abs(transaction.amount),
+            "USD",
+          );
+          if (converted !== "—") {
+            return `${sign}${converted}`;
+          }
+
+          const hasEnteredAmount = Number.isFinite(transaction.enteredAmount)
+            && ["USD", "INR", "EUR", "GBP"].includes(transaction.enteredCurrency);
+          const sourceCurrency = hasEnteredAmount ? transaction.enteredCurrency : "USD";
+          const sourceAmount = hasEnteredAmount
+            ? transaction.enteredAmount
+            : transaction.amount;
+          const originalAmount = new Intl.NumberFormat("en", {
+            style: "currency",
+            currency: sourceCurrency,
+          }).format(Math.abs(sourceAmount));
+          return `${sign}${originalAmount}`;
+        }
+
+        transactions
+          .slice()
+          .sort((first, second) => second.date.localeCompare(first.date))
+          .forEach((transaction) => {
+            const row = reportDocument.createElement("tr");
+            const date = reportDocument.createElement("td");
+            const description = reportDocument.createElement("td");
+            const category = reportDocument.createElement("td");
+            const amount = reportDocument.createElement("td");
+            const transactionDate = new Date(`${transaction.date}T12:00:00`);
+
+            date.textContent = new Intl.DateTimeFormat("en", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            }).format(transactionDate);
+            description.textContent = transaction.description;
+            category.textContent = categories[transaction.category];
+            amount.className = "amount";
+            amount.textContent = formatAmount(transaction);
+            row.append(date, description, category, amount);
+            tableBody.append(row);
+          });
+
+        table.append(tableHead, tableBody);
+        reportDocument.body.append(table);
+      }
+
+      const actions = reportDocument.createElement("div");
+      actions.className = "print-actions";
+      const printButton = reportDocument.createElement("button");
+      printButton.type = "button";
+      printButton.textContent = "Print / Save as PDF";
+      printButton.addEventListener("click", () => {
+        printWindow.focus();
+        printWindow.print();
+      });
+      actions.append(printButton);
+      reportDocument.body.append(actions);
+
+      printWindow.setTimeout(() => {
+        printWindow.focus();
+        printWindow.print();
+      }, 250);
+    } catch (error) {
+      console.error("Could not export transactions.", error);
+      window.alert("Your transactions could not be exported. Check your saved data and try again.");
+    }
   });
 }
 
@@ -920,11 +1077,7 @@ if (exportButton) {
   let goals = [];
 
   function defaultGoals() {
-    return [
-      { id: "emergency-ramen", name: "Emergency Ramen Fund", saved: 240, target: 300 },
-      { id: "spring-break", name: "Spring Break Flight", saved: 185, target: 400 },
-      { id: "laptop-repair", name: "Laptop Repair Stash", saved: 220, target: 250 },
-    ];
+    return [];
   }
 
   function isValidGoal(goal) {
@@ -1492,6 +1645,7 @@ if (exportButton) {
   const financeStorageKey = "broke-but-brilliant.finance.v1";
   const header = app.querySelector(".transactions-header");
   const wordmark = app.querySelector(".transactions-wordmark");
+  const dashboardButton = app.querySelector(".transactions-dashboard");
   const atmStage = app.querySelector(".transactions-atm-stage");
   const rows = app.querySelector("[data-transaction-rows]");
   const emptyMessage = app.querySelector("[data-transaction-empty]");
@@ -1517,36 +1671,7 @@ if (exportButton) {
   };
 
   function defaultTransactions() {
-    return [
-      {
-        id: "coffee-cart",
-        description: "Campus Coffee Cart",
-        category: "food",
-        amount: -4.75,
-        date: "2026-11-27",
-      },
-      {
-        id: "tutoring-shift",
-        description: "Math Tutoring Shift",
-        category: "income",
-        amount: 95,
-        date: "2026-11-26",
-      },
-      {
-        id: "textbook-rental",
-        description: "Chegg Textbook Rental",
-        category: "books",
-        amount: -34.5,
-        date: "2026-11-25",
-      },
-      {
-        id: "grocery-run",
-        description: "Trader Joe's Grocery Run",
-        category: "groceries",
-        amount: -42.18,
-        date: "2026-11-24",
-      },
-    ];
+    return [];
   }
 
   function isValidTransaction(transaction) {
@@ -1757,18 +1882,26 @@ if (exportButton) {
   function setResponsiveLayout() {
     const viewportWidth = window.innerWidth;
     const headerWidth = header.clientWidth;
+    const wordmarkInset = parseFloat(window.getComputedStyle(wordmark).paddingLeft);
+    const wordmarkWidth = wordmark.scrollWidth;
+    const wordmarkContentWidth = Math.max(1, wordmarkWidth - wordmarkInset);
+    const dashboardWidth = dashboardButton.offsetWidth;
+    const headerGap = 24;
     let wordmarkLeft;
     let wordmarkTop = 14;
     let scale;
 
     if (viewportWidth >= 1240) {
       wordmarkLeft = 0;
-      scale = Math.min(1, Math.max(0.18, (headerWidth - 190) / 1170));
+      scale = Math.min(
+        1,
+        Math.max(0.18, (headerWidth - dashboardWidth - headerGap) / wordmarkWidth),
+      );
     } else if (viewportWidth > 700) {
       const left = 128;
-      const right = headerWidth - 206;
-      scale = Math.min(1, Math.max(0.18, (right - left) / 980));
-      wordmarkLeft = left - 190 * scale;
+      const availableWidth = headerWidth - dashboardWidth - headerGap - left;
+      scale = Math.min(1, Math.max(0.18, availableWidth / wordmarkContentWidth));
+      wordmarkLeft = left - wordmarkInset * scale;
     } else {
       scale = Math.min(1, Math.max(0.18, (headerWidth - 8) / 980));
       wordmarkLeft = headerWidth / 2 - 680 * scale;
@@ -1936,6 +2069,7 @@ if (exportButton) {
   });
 
   window.addEventListener("resize", setResponsiveLayout, { passive: true });
+  window.addEventListener("load", setResponsiveLayout, { once: true });
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey || event.key === null) {
       loadAndRenderTransactions();
@@ -1982,32 +2116,7 @@ if (exportButton) {
   ];
 
   function defaultBills() {
-    return [
-      {
-        id: "shared-rent",
-        name: "Shared Apt Rent (Split)",
-        detail: "Due Dec 1 · Auto-split",
-        amount: 540,
-        priority: "high",
-        paid: false,
-      },
-      {
-        id: "campus-wifi",
-        name: "Campus Wi-Fi Split",
-        detail: "Due Nov 29",
-        amount: 24.5,
-        priority: "medium",
-        paid: false,
-      },
-      {
-        id: "student-streaming",
-        name: "Spotify + Hulu Student",
-        detail: "Paid Nov 18",
-        amount: 5.99,
-        priority: "low",
-        paid: true,
-      },
-    ];
+    return [];
   }
 
   function isValidBill(bill) {
@@ -2368,7 +2477,7 @@ if (exportButton) {
     return {
       profile: { displayName: "", email: "", course: "" },
       resetCycle: "month",
-      currency: "USD",
+      currency: "INR",
       calendarMonth: today.slice(0, 7),
       selectedDate: today,
       calendarAutoDate: today,
@@ -2733,13 +2842,13 @@ if (exportButton) {
       const stored = window.localStorage.getItem(storageKey);
 
       if (stored === null) {
-        profileName.textContent = "[Name]";
+        profileName.textContent = "friend";
         return;
       }
 
       const settings = JSON.parse(stored);
       const name = settings && settings.profile && settings.profile.displayName;
-      profileName.textContent = typeof name === "string" && name.trim() ? name : "[Name]";
+      profileName.textContent = typeof name === "string" && name.trim() ? name : "friend";
     } catch (error) {
       console.error("Could not load the saved display name.", error);
     }
@@ -2891,6 +3000,8 @@ if (exportButton) {
     const body = dashboard.querySelector(".savings-body");
 
     if (!result.present) {
+      balance.textContent = money(0);
+      body.replaceChildren(emptyState("No savings goals yet."));
       return;
     }
 
@@ -2941,6 +3052,8 @@ if (exportButton) {
     const duePill = dashboard.querySelector(".due-pill");
 
     if (!result.present) {
+      duePill.textContent = "0 due soon";
+      list.replaceChildren(emptyState("No bills yet."));
       return;
     }
 
@@ -3054,25 +3167,6 @@ if (exportButton) {
       value: result.present ? result.value.selectedDate : today,
       error: null,
     };
-  }
-
-  function renderStaticTransactionsForDate(list, selectedDate) {
-    const rows = [...list.querySelectorAll(".transaction-row")];
-    let visibleCount = 0;
-
-    rows.forEach((row) => {
-      row.hidden = row.dataset.transactionDate !== selectedDate;
-      if (!row.hidden) {
-        visibleCount += 1;
-      }
-    });
-
-    const emptyMessage = list.querySelector(".dashboard-empty-state");
-    if (visibleCount === 0 && !emptyMessage) {
-      list.append(emptyState("No transactions on this date."));
-    } else if (visibleCount > 0 && emptyMessage) {
-      emptyMessage.remove();
-    }
   }
 
   function getDashboardTransactions(financeData, pageData) {
@@ -3275,7 +3369,7 @@ if (exportButton) {
     dateRange.textContent = formatDate(selectedDate);
 
     if (!result.present) {
-      renderStaticTransactionsForDate(list, selectedDate);
+      list.replaceChildren(emptyState("No transactions on this date."));
       return;
     }
 
@@ -3339,14 +3433,10 @@ if (exportButton) {
     const scrollbar = dashboard.querySelector(".advice-scrollbar");
     const reactPages = window.BrokeBrilliantReactPages;
 
-    if (!result.present) {
-      return;
-    }
-
     if (reactPages && typeof reactPages.renderDashboardAdvice === "function") {
       scrollbar.hidden = true;
 
-      if (result.error || result.value.length === 0) {
+      if (result.error || !result.present || result.value.length === 0) {
         reactPages.renderDashboardAdvice({
           message: result.error
             ? "Personalized advice is unavailable."
@@ -3395,7 +3485,7 @@ if (exportButton) {
     subtitle.textContent = "Based on your activity";
     note.append(subtitle);
 
-    if (result.error || result.value.length === 0) {
+    if (result.error || !result.present || result.value.length === 0) {
       const message = document.createElement("strong");
       message.textContent = result.error
         ? "Personalized advice is unavailable."
