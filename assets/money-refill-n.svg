@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="107" height="110" viewBox="0 0 107 110" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="N &#226;&#128;&#148; Money Refill lettering" filter="url(#filter0_d_0_30)">
+<use xlink:href="#stroke0_0_30" fill="#F1EFEA"/>
+<mask id="stroke1_0_30" maskUnits="userSpaceOnUse" x="0" y="0" width="103" height="105" fill="black">
+<rect fill="white" width="103" height="105"/>
+<use xlink:href="#stroke0_0_30"/>
+</mask>
+<path d="M32.3366 102H8.67805C6.68022 102 5.20813 101.633 4.26179 100.9C3.4206 100.075 3 98.7917 3 97.05V7.95C3 6.20834 3.4206 4.97084 4.26179 4.2375C5.20813 3.4125 6.68022 3 8.67805 3H25.0813C27.0791 3 28.7615 3.275 30.1285 3.825C31.6005 4.375 33.0201 5.3375 34.387 6.7125L64.9854 37.2375V7.95C64.9854 6.20834 65.406 4.97084 66.2472 4.2375C67.1935 3.4125 68.6656 3 70.6634 3H94.322C96.3198 3 97.7393 3.4125 98.5805 4.2375C99.5268 4.97084 100 6.20834 100 7.95V97.05C100 98.7917 99.5268 100.075 98.5805 100.9C97.7393 101.633 96.3198 102 94.322 102H70.6634C68.6656 102 67.1935 101.633 66.2472 100.9C65.406 100.075 64.9854 98.7917 64.9854 97.05V80.1375L38.0146 51.675V97.05C38.0146 98.7917 37.5415 100.075 36.5951 100.9C35.7539 101.633 34.3344 102 32.3366 102Z" stroke-width="6" stroke="#181818" mask="url(#stroke1_0_30)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_30" x="0" y="0" width="107" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="4" dy="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.094 0 0 0 0 0.094 0 0 0 0 0.094 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_30"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_30" result="shape"/>
+</filter>
+<path id="stroke0_0_30" d="M32.3366 102H8.67805C6.68022 102 5.20813 101.633 4.26179 100.9C3.4206 100.075 3 98.7917 3 97.05V7.95C3 6.20834 3.4206 4.97084 4.26179 4.2375C5.20813 3.4125 6.68022 3 8.67805 3H25.0813C27.0791 3 28.7615 3.275 30.1285 3.825C31.6005 4.375 33.0201 5.3375 34.387 6.7125L64.9854 37.2375V7.95C64.9854 6.20834 65.406 4.97084 66.2472 4.2375C67.1935 3.4125 68.6656 3 70.6634 3H94.322C96.3198 3 97.7393 3.4125 98.5805 4.2375C99.5268 4.97084 100 6.20834 100 7.95V97.05C100 98.7917 99.5268 100.075 98.5805 100.9C97.7393 101.633 96.3198 102 94.322 102H70.6634C68.6656 102 67.1935 101.633 66.2472 100.9C65.406 100.075 64.9854 98.7917 64.9854 97.05V80.1375L38.0146 51.675V97.05C38.0146 98.7917 37.5415 100.075 36.5951 100.9C35.7539 101.633 34.3344 102 32.3366 102Z"/>
+</defs>
+</svg>

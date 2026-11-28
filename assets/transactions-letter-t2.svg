@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52.7" height="105.18" viewBox="0 0 52.7 105.18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="T &#226;&#128;&#148; Transactions custom lettering" filter="url(#filter0_d_0_61)">
+<use xlink:href="#stroke0_0_61" fill="#F6B92A"/>
+<mask id="stroke1_0_61" maskUnits="userSpaceOnUse" x="-0.5" y="-0.5" width="50" height="101" fill="black">
+<rect fill="white" x="-0.5" y="-0.5" width="50" height="101"/>
+<use xlink:href="#stroke0_0_61"/>
+</mask>
+<path d="M30.17 96.5H18.83C17.9433 96.5 17.29 96.1556 16.87 95.4667C16.4967 94.6917 16.31 93.4861 16.31 91.85V28.4292H6.02C5.13333 28.4292 4.48 28.0847 4.06 27.3958C3.68667 26.6208 3.5 25.4153 3.5 23.7792V8.15C3.5 6.51389 3.68667 5.35139 4.06 4.6625C4.48 3.8875 5.13333 3.5 6.02 3.5H42.98C43.8667 3.5 44.4967 3.8875 44.87 4.6625C45.29 5.35139 45.5 6.51389 45.5 8.15V23.7792C45.5 25.4153 45.29 26.6208 44.87 27.3958C44.4967 28.0847 43.8667 28.4292 42.98 28.4292H32.69V91.85C32.69 93.4861 32.48 94.6917 32.06 95.4667C31.6867 96.1556 31.0567 96.5 30.17 96.5Z" stroke-width="7" stroke-linejoin="round" stroke="#0F1312" mask="url(#stroke1_0_61)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_61" x="0" y="0" width="52.7" height="105.18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3.7" dy="5.18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.06 0 0 0 0 0.075 0 0 0 0 0.07 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_61"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_61" result="shape"/>
+</filter>
+<path id="stroke0_0_61" d="M30.17 96.5H18.83C17.9433 96.5 17.29 96.1556 16.87 95.4667C16.4967 94.6917 16.31 93.4861 16.31 91.85V28.4292H6.02C5.13333 28.4292 4.48 28.0847 4.06 27.3958C3.68667 26.6208 3.5 25.4153 3.5 23.7792V8.15C3.5 6.51389 3.68667 5.35139 4.06 4.6625C4.48 3.8875 5.13333 3.5 6.02 3.5H42.98C43.8667 3.5 44.4967 3.8875 44.87 4.6625C45.29 5.35139 45.5 6.51389 45.5 8.15V23.7792C45.5 25.4153 45.29 26.6208 44.87 27.3958C44.4967 28.0847 43.8667 28.4292 42.98 28.4292H32.69V91.85C32.69 93.4861 32.48 94.6917 32.06 95.4667C31.6867 96.1556 31.0567 96.5 30.17 96.5Z"/>
+</defs>
+</svg>

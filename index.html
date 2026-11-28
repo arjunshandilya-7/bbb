@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Broke But Brilliant — Money dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Luckiest+Guy&family=PT+Sans:wght@700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="react-dashboard.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="masthead">
+        <a class="brand-mark" href="jar.html" aria-label="Open your idea jar" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <a class="wordmark" href="index.html" aria-label="Broke But Brilliant home">
+          <img src="assets/title-broke.svg" alt="Broke">
+          <img src="assets/title-but.svg" alt="But">
+          <img src="assets/title-brilliant.svg" alt="Brilliant">
+        </a>
+
+        <nav class="quick-actions" aria-label="Quick actions">
+          <a class="quick-action" href="settings.html" aria-label="Settings">
+            <span class="action-icon"><img src="assets/settings.svg" alt=""></span>
+            <span>Settings</span>
+          </a>
+          <button class="quick-action" type="button" data-theme-toggle aria-pressed="false">
+            <span class="action-icon theme-icon"><img src="assets/theme.svg" alt=""></span>
+            <span>Theme</span>
+          </button>
+          <button class="quick-action" type="button" data-export>
+            <span class="action-icon export-icon"><img src="assets/export.svg" alt=""></span>
+            <span>Export</span>
+          </button>
+        </nav>
+      </header>
+
+      <div class="greeting" aria-label="Welcome and today's date">
+        <p>Hey there, <span data-profile-name>[Name]</span>!</p>
+        <time data-current-date></time>
+      </div>
+
+      <section class="dashboard-grid" aria-label="Your money at a glance">
+        <div class="jar-panel">
+          <a class="jar-link" href="jar.html" aria-label="Open your idea jar to add money">
+            <img src="assets/jar.png" alt="A glass jar full of gold coins">
+            <span class="jar-link-label" aria-hidden="true">Add money</span>
+          </a>
+          <div class="allowance-progress-react-root" data-allowance-progress-react-root>
+            <div
+              class="allowance-progress"
+              data-allowance-progress
+              role="progressbar"
+              aria-label="Allowance remaining"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="No allowance set"
+            >
+              <div class="allowance-progress-summary">
+                <span>Remaining</span>
+                <strong data-allowance-remaining>Set an allowance</strong>
+              </div>
+              <div class="allowance-progress-track" aria-hidden="true">
+                <span data-allowance-progress-fill></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="money-card savings-card" href="savings.html" aria-label="Open savings">
+          <span class="card-heading savings-heading">
+            <span class="balance" data-money-amount="645" data-money-base="USD">$645.00</span>
+            <span class="heading-title savings-title">
+              <img class="heading-icon savings-mark" src="assets/savings-icon.svg" alt="">
+              <span class="card-title">Savings</span>
+            </span>
+          </span>
+          <span class="card-body savings-body">
+            <span class="goal">
+              <span class="goal-label"><strong>Emergency Ramen Fund</strong><span><span data-money-amount="240">$240.00</span> / <span data-money-amount="300">$300.00</span></span></span>
+              <span class="progress"><span class="progress-green" style="width: 80%"></span></span>
+            </span>
+            <span class="goal">
+              <span class="goal-label"><strong>Spring Break Flight</strong><span><span data-money-amount="185">$185.00</span> / <span data-money-amount="400">$400.00</span></span></span>
+              <span class="progress"><span class="progress-gold" style="width: 46%"></span></span>
+            </span>
+            <span class="goal">
+              <span class="goal-label"><strong>Laptop Repair Stash</strong><span><span data-money-amount="220">$220.00</span> / <span data-money-amount="250">$250.00</span></span></span>
+              <span class="progress"><span class="progress-green" style="width: 88%"></span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="money-card bills-card" href="bills.html" aria-label="Open bills">
+          <span class="card-heading bills-heading">
+            <span class="due-pill">2 due soon</span>
+            <span class="heading-title bills-title">
+              <img class="section-icon" src="assets/bills-icon.svg" alt="">
+              <span class="card-title">Bills</span>
+            </span>
+          </span>
+          <span class="card-body bill-list">
+            <span class="bill-row">
+              <span><strong>Shared Apt Rent (Split)</strong><small>Due Dec 1 · Auto-split</small></span>
+              <strong data-money-amount="540">$540.00</strong>
+            </span>
+            <span class="bill-row">
+              <span><strong>Campus Wi-Fi Split</strong><small>Due Nov 29</small></span>
+              <strong data-money-amount="24.5">$24.50</strong>
+            </span>
+            <span class="bill-row paid-bill">
+              <span><strong>Spotify + Hulu Student</strong><small>Paid Nov 18</small></span>
+              <strong data-money-amount="5.99">$5.99</strong>
+            </span>
+          </span>
+        </a>
+
+        <a class="money-card transactions-card" href="transactions.html" aria-label="Open transactions">
+          <span class="card-heading transactions-heading">
+            <span class="date-range">Nov 24–27</span>
+            <span class="transactions-title">
+              <img class="heading-icon" src="assets/transactions-icon.svg" alt="">
+              <span class="card-title">Transactions</span>
+            </span>
+          </span>
+          <span class="card-body transaction-list" data-dashboard-transactions>
+            <span class="transaction-row" data-transaction-date="2026-11-27">
+              <span class="transaction-icon"><img src="assets/coffee-icon.svg" alt=""></span>
+              <span class="transaction-copy"><strong>Campus Coffee Cart</strong><small>Nov 27 · Food &amp; Drink</small></span>
+              <strong class="amount negative" data-money-amount="-4.75" data-money-sign="true">−$4.75</strong>
+            </span>
+            <span class="transaction-row" data-transaction-date="2026-11-26">
+              <span class="transaction-icon yellow"><img src="assets/tutoring-icon.svg" alt=""></span>
+              <span class="transaction-copy"><strong>Math Tutoring Shift</strong><small>Nov 26 · Income</small></span>
+              <strong class="amount positive" data-money-amount="95" data-money-sign="true">+$95.00</strong>
+            </span>
+            <span class="transaction-row" data-transaction-date="2026-11-25">
+              <span class="transaction-icon"><img src="assets/textbook-icon.svg" alt=""></span>
+              <span class="transaction-copy"><strong>Chegg Textbook Rental</strong><small>Nov 25 · Books</small></span>
+              <strong class="amount negative" data-money-amount="-34.5" data-money-sign="true">−$34.50</strong>
+            </span>
+            <span class="transaction-row" data-transaction-date="2026-11-24">
+              <span class="transaction-icon"><img src="assets/groceries-icon.svg" alt=""></span>
+              <span class="transaction-copy"><strong>Trader Joe's Grocery Run</strong><small>Nov 24 · Groceries</small></span>
+              <strong class="amount negative" data-money-amount="-42.18" data-money-sign="true">−$42.18</strong>
+            </span>
+          </span>
+        </a>
+
+        <a class="money-card advice-card" href="advice.html" aria-label="Open financial advice">
+          <span class="card-heading advice-heading">
+            <span class="advice-title">
+              <span class="advice-icon-group" aria-hidden="true">
+                <img src="assets/advice-icon.svg" alt="">
+                <img src="assets/teacher-icon.svg" alt="">
+              </span>
+              <span class="card-title">Financial Advice</span>
+            </span>
+          </span>
+          <span class="card-body advice-body">
+            <span class="advice-note" data-dashboard-advice-react-root>
+              <small>Based on your spending</small>
+              <strong class="advice-category">Earn · Build on tutoring</strong>
+              <strong>Tutoring brought in <span data-money-amount="95">$95.00</span>.<br>Try another campus shift.</strong>
+              <strong class="advice-category">Save · Pay yourself first</strong>
+              <strong>Put <span data-money-amount="10">$10.00</span> from your next payment toward your flight fund.</strong>
+            </span>
+            <span class="advice-scrollbar" aria-hidden="true"><span></span></span>
+          </span>
+        </a>
+      </section>
+    </main>
+
+  </body>
+</html>

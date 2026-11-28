@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Money Refill — Broke But Brilliant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@700&family=Lilita+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="refill-page" data-refill-app>
+      <header class="refill-header">
+        <a class="brand-mark" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <div class="refill-wordmark" role="img" aria-label="Money Refill">
+          <span class="refill-letter letter-m"><img src="assets/money-refill-m.svg" alt=""></span>
+          <span class="refill-letter letter-o"><img src="assets/money-refill-o.svg" alt=""></span>
+          <span class="refill-letter letter-n"><img src="assets/money-refill-n.svg" alt=""></span>
+          <span class="refill-letter letter-e"><img src="assets/money-refill-e.svg" alt=""></span>
+          <span class="refill-letter letter-y"><img src="assets/money-refill-y.svg" alt=""></span>
+          <span class="refill-letter letter-r"><img src="assets/money-refill-r.svg" alt=""></span>
+          <span class="refill-letter letter-e2"><img src="assets/money-refill-e2.svg" alt=""></span>
+          <span class="refill-letter letter-f"><img src="assets/money-refill-f.svg" alt=""></span>
+          <span class="refill-letter letter-i"><img src="assets/money-refill-i.svg" alt=""></span>
+          <span class="refill-letter letter-l"><img src="assets/money-refill-l.svg" alt=""></span>
+          <span class="refill-letter letter-l2"><img src="assets/money-refill-l2.svg" alt=""></span>
+        </div>
+
+        <a class="refill-dashboard" href="index.html">
+          <img src="assets/back-arrow.svg" alt="">
+          <span>Dashboard</span>
+        </a>
+      </header>
+
+      <div class="refill-layout">
+        <section class="pump-stage" aria-label="Enter monthly allowance">
+          <div class="pump-artwork">
+            <div class="pump-illustration" aria-hidden="true">
+              <img class="pump-shadow" src="assets/pump-shadow.svg" alt="">
+              <img class="pump-hose" src="assets/pump-hose.svg" alt="">
+              <img class="pump-body" src="assets/pump-body.svg" alt="">
+              <img class="pump-top-coin" src="assets/pump-top-coin.svg" alt="">
+              <img class="pump-nozzle" src="assets/pump-nozzle.svg" alt="">
+              <span class="pump-rupee" data-currency-symbol>₹</span>
+            </div>
+
+            <div class="allowance-display">
+              <p>Enter monthly<br>allowance</p>
+              <output data-allowance-output aria-live="polite">₹ 0</output>
+            </div>
+
+            <div class="keypad" role="group" aria-label="Allowance amount keypad">
+              <div class="keypad-numbers">
+                <button type="button" data-key="9">9</button>
+                <button type="button" data-key="8">8</button>
+                <button type="button" data-key="7">7</button>
+                <button type="button" data-key="6">6</button>
+                <button type="button" data-key="5">5</button>
+                <button type="button" data-key="4">4</button>
+                <button type="button" data-key="3">3</button>
+                <button type="button" data-key="2">2</button>
+                <button type="button" data-key="1">1</button>
+                <button type="button" data-key=".">.</button>
+                <button type="button" data-key="0">0</button>
+                <button type="button" class="key-backspace" data-backspace aria-label="Delete last digit">⌫</button>
+              </div>
+              <button type="button" class="key-refill" data-refill>
+                <img src="assets/refill-arrow.svg" alt="">
+                <span>Refill</span>
+              </button>
+              <button type="button" class="key-clear" data-clear>Clear</button>
+            </div>
+            <p class="finance-status pump-status" data-finance-status role="status" aria-live="polite"></p>
+            <a class="pump-transactions-link" href="transactions.html" data-transactions-link hidden>Record spending</a>
+          </div>
+        </section>
+
+        <section class="jar-stage" aria-label="Allowance remaining">
+          <div class="jar-artwork" data-jar-artwork>
+            <div class="refill-jar" data-jar-meter role="meter" aria-label="Allowance remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <img class="refill-jar-shadow" src="assets/refill-jar-shadow.svg" alt="">
+              <div class="jar-well" aria-hidden="true">
+                <div class="jar-coins" data-jar-fill></div>
+              </div>
+              <div class="jar-image-frame">
+                <img class="refill-jar-art" src="assets/refill-jar.svg" alt="">
+              </div>
+            </div>
+          </div>
+          <p class="jar-caption">A fresh start for your budget.</p>
+          <p class="jar-remaining" data-jar-balance hidden></p>
+        </section>
+
+        <aside class="request-card">
+          <div class="request-card-header">Ask Parents</div>
+          <p class="request-for">For</p>
+          <p class="request-pocket">Pocket</p>
+          <p class="request-money">Money</p>
+          <p class="request-copy">A little boost for your<br>next brilliant idea.</p>
+          <a class="request-button" href="https://wa.me/?text=Hi%21%20Could%20we%20talk%20about%20a%20monthly%20allowance%3F%20I%20could%20use%20a%20little%20pocket%20money%20for%20my%20expenses.%20Thank%20you%21" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp with a prefilled pocket money request">Request on WhatsApp</a>
+          <p class="request-footer">Start a conversation, not a spending spree.</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

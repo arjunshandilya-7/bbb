@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Settings — Make it yours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="settings-page" data-settings-app>
+      <header class="settings-header">
+        <a class="brand-mark settings-brand" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <h1 class="settings-wordmark" aria-label="Settings">
+          <span class="settings-letter settings-letter-s"><img src="assets/settings-letter-s.svg" alt=""></span>
+          <span class="settings-letter settings-letter-e"><img src="assets/settings-letter-e.svg" alt=""></span>
+          <span class="settings-letter settings-letter-t"><img src="assets/settings-letter-t.svg" alt=""></span>
+          <span class="settings-letter settings-letter-t2"><img src="assets/settings-letter-t2.svg" alt=""></span>
+          <span class="settings-letter settings-letter-i"><img src="assets/settings-letter-i.svg" alt=""></span>
+          <span class="settings-letter settings-letter-n"><img src="assets/settings-letter-n.svg" alt=""></span>
+          <span class="settings-letter settings-letter-g"><img src="assets/settings-letter-g.svg" alt=""></span>
+          <span class="settings-letter settings-letter-s2"><img src="assets/settings-letter-s2.svg" alt=""></span>
+          <span class="settings-gear" aria-hidden="true"><img src="assets/settings-gear.svg" alt=""></span>
+        </h1>
+
+        <a class="settings-dashboard" href="index.html">
+          <img src="assets/back-arrow.svg" alt="">
+          <span>Dashboard</span>
+        </a>
+      </header>
+
+      <div class="settings-layout">
+        <section class="settings-panel settings-profile" aria-labelledby="settings-profile-title">
+          <h2 id="settings-profile-title">YOUR PROFILE</h2>
+          <form class="settings-profile-form" data-settings-profile-form>
+            <div class="settings-profile-fields">
+              <div class="settings-field">
+                <label for="settings-display-name">Display name</label>
+                <input id="settings-display-name" name="displayName" autocomplete="name" placeholder="[Name]" required>
+              </div>
+              <div class="settings-field">
+                <label for="settings-email">Email address</label>
+                <input id="settings-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="settings-field">
+                <label for="settings-course">Student / course</label>
+                <input id="settings-course" name="course" placeholder="Optional">
+              </div>
+              <fieldset class="settings-cycle-field">
+                <legend>Reset cycle</legend>
+                <div class="settings-cycle-options">
+                  <label>
+                    <input type="radio" name="resetCycle" value="15days">
+                    <span>15 days</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="resetCycle" value="month">
+                    <span>1 month</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="settings-profile-footer">
+              <p>Dashboard resets to 0 after each cycle.</p>
+              <button class="settings-button settings-save-button" type="submit">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-panel settings-calendar" aria-labelledby="settings-calendar-title">
+          <div class="settings-calendar-heading">
+            <h2 id="settings-calendar-title">CALENDAR</h2>
+            <p data-calendar-month>November 2026</p>
+            <nav class="settings-calendar-navigation" aria-label="Calendar navigation">
+              <button type="button" data-calendar-previous aria-label="Previous month">&lt;</button>
+              <button type="button" data-calendar-next aria-label="Next month">&gt;</button>
+            </nav>
+          </div>
+          <div class="settings-weekdays" aria-hidden="true">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+          <div class="settings-calendar-days" data-calendar-days role="grid" aria-label="Calendar days"></div>
+        </section>
+
+        <section class="settings-panel settings-reset" aria-labelledby="settings-reset-title">
+          <h2 id="settings-reset-title">START OVER</h2>
+          <p class="settings-reset-lead">Ready for a clean slate?</p>
+          <p class="settings-reset-copy">Clear your expenses, goals, bills and budget.</p>
+          <p class="settings-reset-warning">This can’t be undone.</p>
+          <button class="settings-button settings-reset-button" type="button" data-open-reset-dialog>Start over</button>
+        </section>
+
+        <section class="settings-panel settings-currency" aria-labelledby="settings-currency-title">
+          <h2 id="settings-currency-title">YOUR CURRENCY</h2>
+          <p class="settings-currency-description">Choose how your money is displayed.</p>
+          <form data-settings-currency-form>
+            <label class="settings-currency-select" for="settings-currency">
+              <select id="settings-currency" name="currency">
+                <option value="USD">US Dollar ($)</option>
+                <option value="INR">Indian Rupee (₹)</option>
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">British Pound (£)</option>
+              </select>
+              <span data-currency-code>USD</span>
+              <span class="settings-currency-chevron" aria-hidden="true">&gt;</span>
+            </label>
+            <p class="settings-currency-options" aria-hidden="true">USD&nbsp; · &nbsp;INR&nbsp; · &nbsp;EUR&nbsp; · &nbsp;GBP</p>
+            <p class="settings-currency-rate" data-currency-rate-status role="status" aria-live="polite"></p>
+            <button class="settings-button settings-currency-button" type="submit">Change currency</button>
+          </form>
+        </section>
+      </div>
+
+      <p class="settings-status" data-settings-status role="status" aria-live="polite"></p>
+
+      <dialog class="settings-reset-dialog" data-reset-dialog aria-labelledby="settings-reset-dialog-title">
+        <div class="settings-reset-dialog-content">
+          <h2 id="settings-reset-dialog-title">Start over?</h2>
+          <p>This clears your allowance, transactions, savings goals and bills from this browser. Your profile and display preferences will stay saved.</p>
+          <div class="settings-reset-dialog-actions">
+            <button class="settings-button settings-cancel-reset" type="button" data-cancel-reset>Keep my data</button>
+            <button class="settings-button settings-confirm-reset" type="button" data-confirm-reset>Clear data</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

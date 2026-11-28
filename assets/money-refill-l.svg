@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="77" height="123" viewBox="0 0 77 123" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="L &#226;&#128;&#148; Money Refill lettering" filter="url(#filter0_d_0_38)">
+<use xlink:href="#stroke0_0_38" fill="#F6B92A"/>
+<mask id="stroke1_0_38" maskUnits="userSpaceOnUse" x="0" y="0" width="73" height="118" fill="black">
+<rect fill="white" width="73" height="118"/>
+<use xlink:href="#stroke0_0_38"/>
+</mask>
+<path d="M65.8485 115H7.15146C5.69076 115 4.61446 114.585 3.92255 113.756C3.30752 112.822 3 111.37 3 109.4V8.6C3 6.62963 3.30752 5.22963 3.92255 4.4C4.61446 3.46667 5.69076 3 7.15146 3H25.0258C26.4865 3 27.5244 3.46667 28.1394 4.4C28.8313 5.22963 29.1773 6.62963 29.1773 8.6V85.6H44.9759V60.4C44.9759 58.4296 45.2834 57.0296 45.8985 56.2C46.5904 55.2667 47.6667 54.8 49.1274 54.8H65.8485C67.3092 54.8 68.3471 55.2667 68.9621 56.2C69.6541 57.0296 70 58.4296 70 60.4V109.4C70 111.37 69.6541 112.822 68.9621 113.756C68.3471 114.585 67.3092 115 65.8485 115Z" stroke-width="6" stroke="#181818" mask="url(#stroke1_0_38)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_38" x="0" y="0" width="77" height="123" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="4" dy="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.094 0 0 0 0 0.094 0 0 0 0 0.094 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_38"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_38" result="shape"/>
+</filter>
+<path id="stroke0_0_38" d="M65.8485 115H7.15146C5.69076 115 4.61446 114.585 3.92255 113.756C3.30752 112.822 3 111.37 3 109.4V8.6C3 6.62963 3.30752 5.22963 3.92255 4.4C4.61446 3.46667 5.69076 3 7.15146 3H25.0258C26.4865 3 27.5244 3.46667 28.1394 4.4C28.8313 5.22963 29.1773 6.62963 29.1773 8.6V85.6H44.9759V60.4C44.9759 58.4296 45.2834 57.0296 45.8985 56.2C46.5904 55.2667 47.6667 54.8 49.1274 54.8H65.8485C67.3092 54.8 68.3471 55.2667 68.9621 56.2C69.6541 57.0296 70 58.4296 70 60.4V109.4C70 111.37 69.6541 112.822 68.9621 113.756C68.3471 114.585 67.3092 115 65.8485 115Z"/>
+</defs>
+</svg>

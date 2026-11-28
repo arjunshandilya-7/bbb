@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="65.7" height="119.18" viewBox="0 0 65.7 119.18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="I &#226;&#128;&#148; Bills custom lettering" filter="url(#filter0_d_0_30)">
+<use xlink:href="#stroke0_0_30" fill="#F1EFEA"/>
+<mask id="stroke1_0_30" maskUnits="userSpaceOnUse" x="0" y="0" width="62" height="114" fill="black">
+<rect fill="white" width="62" height="114"/>
+<use xlink:href="#stroke0_0_30"/>
+</mask>
+<path d="M7.90361 110C6.53012 110 5.51807 109.607 4.86747 108.822C4.28916 107.939 4 106.565 4 104.7V87.1805C4 85.3157 4.28916 83.9907 4.86747 83.2055C5.51807 82.3222 6.53012 81.8805 7.90361 81.8805H18.6386V32.4139H7.90361C6.53012 32.4139 5.51807 32.0213 4.86747 31.2361C4.28916 30.3528 4 28.9787 4 27.1139V9.3C4 7.43519 4.28916 6.11019 4.86747 5.325C5.51807 4.44167 6.53012 4 7.90361 4H54.0964C55.4699 4 56.4458 4.44167 57.0241 5.325C57.6747 6.11019 58 7.43519 58 9.3V27.1139C58 28.9787 57.6747 30.3528 57.0241 31.2361C56.4458 32.0213 55.4699 32.4139 54.0964 32.4139H43.5783V81.8805H54.0964C55.4699 81.8805 56.4458 82.3222 57.0241 83.2055C57.6747 83.9907 58 85.3157 58 87.1805V104.7C58 106.565 57.6747 107.939 57.0241 108.822C56.4458 109.607 55.4699 110 54.0964 110H7.90361Z" stroke-width="8" stroke-linejoin="round" stroke="#0F1312" mask="url(#stroke1_0_30)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_30" x="0" y="0" width="65.7" height="119.18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3.7" dy="5.18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.06 0 0 0 0 0.075 0 0 0 0 0.07 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_30"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_30" result="shape"/>
+</filter>
+<path id="stroke0_0_30" d="M7.90361 110C6.53012 110 5.51807 109.607 4.86747 108.822C4.28916 107.939 4 106.565 4 104.7V87.1805C4 85.3157 4.28916 83.9907 4.86747 83.2055C5.51807 82.3222 6.53012 81.8805 7.90361 81.8805H18.6386V32.4139H7.90361C6.53012 32.4139 5.51807 32.0213 4.86747 31.2361C4.28916 30.3528 4 28.9787 4 27.1139V9.3C4 7.43519 4.28916 6.11019 4.86747 5.325C5.51807 4.44167 6.53012 4 7.90361 4H54.0964C55.4699 4 56.4458 4.44167 57.0241 5.325C57.6747 6.11019 58 7.43519 58 9.3V27.1139C58 28.9787 57.6747 30.3528 57.0241 31.2361C56.4458 32.0213 55.4699 32.4139 54.0964 32.4139H43.5783V81.8805H54.0964C55.4699 81.8805 56.4458 82.3222 57.0241 83.2055C57.6747 83.9907 58 85.3157 58 87.1805V104.7C58 106.565 57.6747 107.939 57.0241 108.822C56.4458 109.607 55.4699 110 54.0964 110H7.90361Z"/>
+</defs>
+</svg>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Financial advice — Broke But Brilliant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="destination-page" data-advice-app>
+      <header class="destination-header">
+        <a class="destination-brand" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="wordmark">
+          <img src="assets/title-broke.svg" alt="Broke But Brilliant">
+          <img src="assets/title-but.svg" alt="">
+          <img src="assets/title-brilliant.svg" alt="">
+        </a>
+        <button class="destination-theme" type="button" data-theme-toggle aria-pressed="false">
+          <img src="assets/theme.svg" alt="">
+          <span>Theme</span>
+        </button>
+      </header>
+      <section class="destination-card" data-react-advice-root>
+        <p class="eyebrow">Small moves, brighter money days</p>
+        <h1>Financial advice</h1>
+        <p>Personalized tips based on your spending will be shown here.</p>
+        <a class="destination-back" href="index.html">Back to dashboard</a>
+      </section>
+    </main>
+  </body>
+</html>

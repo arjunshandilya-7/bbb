@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Transactions — Your money trail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="transactions-page" data-transaction-trail-app>
+      <header class="transactions-header">
+        <a class="brand-mark transactions-brand" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <h1 class="transactions-wordmark" aria-label="Transactions"><span class="transactions-wordmark-light" aria-hidden="true">TRANS</span><span class="transactions-wordmark-accent" aria-hidden="true">ACTIONS</span></h1>
+
+        <a class="transactions-dashboard" href="index.html">
+          <img src="assets/back-arrow.svg" alt="">
+          <span>Dashboard</span>
+        </a>
+      </header>
+
+      <div class="transactions-layout">
+        <section class="transactions-atm-stage" aria-label="ATM illustration">
+          <div class="transactions-atm-art">
+            <div class="transactions-atm-frame" aria-hidden="true">
+              <img class="atm-cabinet" src="assets/transactions-atm-cabinet.svg" alt="">
+              <img class="atm-console" src="assets/transactions-atm-console.svg" alt="">
+              <img class="atm-screen" src="assets/transactions-atm-screen.svg" alt="">
+              <img class="atm-keypad" src="assets/transactions-atm-keypad.svg" alt="">
+              <img class="atm-slots" src="assets/transactions-atm-slots.svg" alt="">
+            </div>
+            <span class="transactions-atm-label" aria-hidden="true">ATM</span>
+          </div>
+          <p class="transactions-atm-caption">Every little spend has a story.</p>
+        </section>
+
+        <section class="transaction-list-card" aria-labelledby="transaction-list-title">
+          <header class="transaction-list-header">
+            <h2 id="transaction-list-title">List</h2>
+            <div class="transaction-list-actions">
+              <button class="transaction-connect-button" type="button" data-connect-bank aria-haspopup="dialog">
+                Connect
+              </button>
+              <button class="transaction-add-button" type="button" data-add-transaction aria-haspopup="dialog">
+                + Add
+              </button>
+            </div>
+          </header>
+
+          <p class="transaction-period" data-transaction-period>Nov 24–27</p>
+          <ul class="transaction-rows" data-transaction-rows aria-label="Recent transactions" tabindex="0">
+            <li class="transaction-empty" data-transaction-empty hidden>No transactions yet. Add one to get started.</li>
+          </ul>
+
+          <footer class="transaction-list-footer">
+            <p data-transaction-count>4 transactions</p>
+            <p data-transaction-net>Net +$13.57</p>
+          </footer>
+        </section>
+        <p class="transaction-trail-status" data-transaction-trail-status role="status" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <dialog class="transaction-trail-dialog" data-add-transaction-dialog aria-labelledby="add-transaction-title">
+      <form data-add-transaction-form>
+        <button class="transaction-dialog-close" type="button" data-close-add-transaction aria-label="Close dialog">×</button>
+        <p class="eyebrow">Track the little things</p>
+        <h2 id="add-transaction-title">Add a transaction</h2>
+        <label>
+          Description
+          <input name="description" type="text" maxlength="60" autocomplete="off" placeholder="Coffee, books, bus fare…" required>
+        </label>
+        <div class="transaction-dialog-fields">
+          <label>
+            Type
+            <select name="direction" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>
+            Category
+            <select name="category" required>
+              <option value="food">Food &amp; Drink</option>
+              <option value="income">Income</option>
+              <option value="books">Books</option>
+              <option value="groceries">Groceries</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Amount
+          <span class="transaction-money-input">
+            <span data-currency-symbol aria-hidden="true">$</span>
+            <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+          </span>
+        </label>
+        <p class="transaction-dialog-status" data-add-transaction-status role="status" aria-live="polite"></p>
+        <div class="transaction-dialog-actions">
+          <button type="button" data-close-add-transaction>Cancel</button>
+          <button type="submit">Add transaction</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="transaction-trail-dialog" data-connect-dialog aria-labelledby="connect-title">
+      <div class="transaction-connect-content">
+        <button class="transaction-dialog-close" type="button" data-close-connect aria-label="Close dialog">×</button>
+        <p class="eyebrow">Account connection</p>
+        <h2 id="connect-title">Bank sync isn’t available yet</h2>
+        <p>You can still keep your list up to date by adding transactions manually.</p>
+        <div class="transaction-dialog-actions">
+          <button type="button" data-close-connect>Got it</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

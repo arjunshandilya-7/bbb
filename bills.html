@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Bills — Keep the little things paid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="bills-page" data-bills-app>
+      <header class="bills-header">
+        <a class="brand-mark bills-brand" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <h1 class="bills-wordmark" aria-label="Bills">
+          <span class="bills-letter bills-letter-b"><span><img src="assets/bills-letter-b.svg" alt=""></span></span>
+          <span class="bills-letter bills-letter-i"><span><img src="assets/bills-letter-i.svg" alt=""></span></span>
+          <span class="bills-letter bills-letter-l"><span><img src="assets/bills-letter-l.svg" alt=""></span></span>
+          <span class="bills-letter bills-letter-l2"><span><img src="assets/bills-letter-l2.svg" alt=""></span></span>
+          <span class="bills-letter bills-letter-s"><span><img src="assets/bills-letter-s.svg" alt=""></span></span>
+        </h1>
+
+        <a class="bills-dashboard" href="index.html">
+          <img src="assets/back-arrow.svg" alt="">
+          <span>Dashboard</span>
+        </a>
+      </header>
+
+      <div class="bills-layout">
+        <section class="bills-machine-stage" aria-label="Bills receipt machine">
+          <div class="bills-machine-art">
+            <div class="bills-machine-frame" aria-hidden="true">
+              <div class="bills-machine-layer bills-machine-cabinet">
+                <img src="assets/bills-machine-cabinet.svg" alt="">
+              </div>
+              <div class="bills-machine-layer bills-machine-display">
+                <img src="assets/bills-machine-display.svg" alt="">
+              </div>
+              <div class="bills-machine-layer bills-machine-receipt">
+                <img src="assets/bills-machine-receipt.svg" alt="">
+              </div>
+              <div class="bills-machine-layer bills-machine-function-buttons">
+                <img src="assets/bills-machine-function-buttons.svg" alt="">
+              </div>
+              <div class="bills-machine-layer bills-machine-keypad">
+                <img src="assets/bills-machine-keypad.svg" alt="">
+              </div>
+              <div class="bills-machine-layer bills-machine-card-reader">
+                <img src="assets/bills-machine-card-reader.svg" alt="">
+              </div>
+            </div>
+            <p class="bills-machine-title">BILLS</p>
+            <p class="bills-machine-subtitle">One at a time.</p>
+          </div>
+          <p class="bills-machine-caption">Less last-minute. More peace of mind.</p>
+        </section>
+
+        <div class="bills-content">
+          <section class="bills-checklist-card" aria-labelledby="bills-list-title">
+            <header class="bills-list-header">
+              <h2 id="bills-list-title">YOUR BILLS</h2>
+              <button class="bills-add-button" type="button" data-add-bill aria-haspopup="dialog">
+                + Add
+              </button>
+            </header>
+
+            <div class="bills-table-head" aria-hidden="true">
+              <span>BILL</span>
+              <span>AMOUNT</span>
+              <span>PRIORITY</span>
+              <span>PAID</span>
+            </div>
+
+            <ul class="bills-rows" data-bill-rows aria-label="Bills checklist"></ul>
+
+            <footer class="bills-list-footer">
+              <p>Tick paid bills. Choose a tag to set priority.</p>
+            </footer>
+          </section>
+          <p class="bills-status" data-bills-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="bills-dialog" data-add-bill-dialog aria-labelledby="add-bill-title">
+      <form data-add-bill-form>
+        <button class="bills-dialog-close" type="button" data-close-add-bill aria-label="Close dialog">×</button>
+        <p class="bills-dialog-eyebrow">Stay ahead of the due dates</p>
+        <h2 id="add-bill-title">Add a bill</h2>
+        <label>
+          Bill name
+          <input name="name" type="text" maxlength="60" autocomplete="off" placeholder="Rent, Wi-Fi, subscription…" required>
+        </label>
+        <label>
+          Due date or status
+          <input name="detail" type="text" maxlength="60" autocomplete="off" placeholder="Due Dec 15" required>
+        </label>
+        <div class="bills-dialog-fields">
+          <label>
+            Amount
+            <span class="bills-money-input">
+              <span data-currency-symbol aria-hidden="true">$</span>
+              <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+            </span>
+          </label>
+          <label>
+            Priority
+            <select name="priority" required>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+        </div>
+        <p class="bills-dialog-status" data-add-bill-status role="status" aria-live="polite"></p>
+        <div class="bills-dialog-actions">
+          <button type="button" data-close-add-bill>Cancel</button>
+          <button type="submit">Add bill</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

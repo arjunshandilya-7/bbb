@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c443e">
+    <title>Savings — Broke But Brilliant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Lilita+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-components.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="savings-page" data-savings-app>
+      <header class="savings-header">
+        <a class="brand-mark savings-brand" href="index.html" aria-label="Broke But Brilliant home" data-react-brand="bulb">
+          <img class="bulb-shadow" src="assets/bulb-shadow.svg" alt="">
+          <img class="bulb-coin" src="assets/bulb-coin.svg" alt="">
+          <img class="bulb-base" src="assets/bulb-base.svg" alt="">
+          <img class="bulb-sparkle" src="assets/bulb-sparkle.svg" alt="">
+        </a>
+
+        <div class="savings-wordmark" role="img" aria-label="Savings">
+          <img class="savings-letter savings-letter-s" src="assets/savings-letter-s.svg" alt="">
+          <img class="savings-letter savings-letter-a" src="assets/savings-letter-a.svg" alt="">
+          <img class="savings-letter savings-letter-v" src="assets/savings-letter-v.svg" alt="">
+          <img class="savings-letter savings-letter-i" src="assets/savings-letter-i.svg" alt="">
+          <img class="savings-letter savings-letter-n" src="assets/savings-letter-n.svg" alt="">
+          <img class="savings-letter savings-letter-g" src="assets/savings-letter-g.svg" alt="">
+          <img class="savings-letter savings-letter-s2" src="assets/savings-letter-s2.svg" alt="">
+        </div>
+
+        <a class="savings-dashboard-link" href="index.html">
+          <img src="assets/back-arrow.svg" alt="">
+          <span>Dashboard</span>
+        </a>
+      </header>
+
+      <div class="savings-layout">
+        <section class="savings-bank-area" data-savings-bank aria-label="Savings total">
+          <div class="savings-bank-canvas">
+            <div class="savings-bank-illustration" aria-hidden="true">
+              <div class="savings-bank-frame">
+                <img class="bank-building" src="assets/savings-bank-building.svg" alt="">
+                <img class="bank-windows" src="assets/savings-bank-windows.svg" alt="">
+                <img class="bank-entrance" src="assets/savings-bank-entrance.svg" alt="">
+                <img class="bank-coin" src="assets/savings-bank-coin.svg" alt="">
+              </div>
+            </div>
+            <span class="savings-bank-dollar" data-currency-symbol aria-hidden="true">$</span>
+            <p class="savings-total" data-savings-total>$645.00 tucked away</p>
+          </div>
+        </section>
+
+        <div class="savings-panels">
+          <section class="saving-goal-card" aria-labelledby="saving-goal-title">
+            <header class="saving-goal-header">
+              <h1 id="saving-goal-title">Saving Goal</h1>
+              <div class="saving-goal-actions">
+                <button class="saving-goal-add" type="button" data-add-saving-goal aria-haspopup="dialog">
+                  + Add
+                </button>
+                <button class="saving-goal-add" type="button" data-open-save-money aria-haspopup="dialog">
+                  Save
+                </button>
+              </div>
+            </header>
+            <div class="saving-goal-list" data-saving-goals role="region" aria-label="Saving goals" tabindex="0">
+              <article class="saving-goal">
+                <div class="saving-goal-heading">
+                  <h2>Emergency Ramen Fund</h2>
+                  <span>80%</span>
+                </div>
+                <p>$240 / $300</p>
+                <div class="saving-goal-progress" role="progressbar" aria-label="Emergency Ramen Fund progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+                  <span style="width: 80%"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="savings-tips-card" aria-labelledby="savings-tips-title">
+            <h2 id="savings-tips-title">Saving Tips</h2>
+            <ul class="savings-tips-list" data-personalized-saving-tips aria-label="Saving tips" tabindex="0">
+              <li>
+                <img src="assets/savings-tip-bullet.svg" alt="">
+                <div>
+                  <strong>Pay future-you first.</strong>
+                  <p>Move a little into savings as soon as money lands.</p>
+                </div>
+              </li>
+              <li>
+                <img src="assets/savings-tip-bullet.svg" alt="">
+                <div>
+                  <strong>Give every goal a name.</strong>
+                  <p>Ramen, repairs or a trip — make it worth saving for.</p>
+                </div>
+              </li>
+              <li>
+                <img src="assets/savings-tip-bullet.svg" alt="">
+                <div>
+                  <strong>Try the 24-hour pause.</strong>
+                  <p>Sleep on a want before you tap “buy”.</p>
+                </div>
+              </li>
+              <li>
+                <img src="assets/savings-tip-bullet.svg" alt="">
+                <div>
+                  <strong>Small amounts still count.</strong>
+                  <p>Skip one impulse buy and save the difference.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <p class="savings-status" data-savings-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="saving-goal-dialog" data-saving-goal-dialog aria-labelledby="add-saving-goal-title">
+      <form data-saving-goal-form>
+        <button class="saving-goal-close" type="button" data-close-saving-goal aria-label="Close dialog">×</button>
+        <p class="eyebrow">Make it happen</p>
+        <h2 id="add-saving-goal-title">Add a saving goal</h2>
+        <label>
+          Goal name
+          <input name="name" type="text" maxlength="48" autocomplete="off" placeholder="What are you saving for?" required>
+        </label>
+        <div class="saving-goal-dialog-fields">
+          <label>
+            Saved so far
+            <span class="saving-money-input">
+              <span data-currency-symbol aria-hidden="true">$</span>
+              <input name="saved" type="number" min="0" step="0.01" value="0" inputmode="decimal" required>
+            </span>
+          </label>
+          <label>
+            Goal amount
+            <span class="saving-money-input">
+              <span data-currency-symbol aria-hidden="true">$</span>
+              <input name="target" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="300" required>
+            </span>
+          </label>
+        </div>
+        <p class="saving-goal-form-status" data-saving-goal-form-status role="status" aria-live="polite"></p>
+        <div class="saving-goal-dialog-actions">
+          <button type="button" data-close-saving-goal>Cancel</button>
+          <button type="submit">Add goal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="saving-goal-dialog" data-saving-money-dialog aria-labelledby="save-money-title">
+      <form data-saving-money-form>
+        <button class="saving-goal-close" type="button" data-close-saving-money aria-label="Close dialog">×</button>
+        <p class="eyebrow">Every bit adds up</p>
+        <h2 id="save-money-title">Add money saved</h2>
+        <label>
+          Saving goal
+          <select name="goalId" required></select>
+        </label>
+        <label>
+          Amount saved
+          <span class="saving-money-input">
+            <span data-currency-symbol aria-hidden="true">$</span>
+            <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="25" required>
+          </span>
+        </label>
+        <p class="saving-goal-form-status" data-saving-money-status role="status" aria-live="polite"></p>
+        <div class="saving-goal-dialog-actions">
+          <button type="button" data-close-saving-money>Cancel</button>
+          <button type="submit">Save amount</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
