@@ -659,7 +659,7 @@ if (exportButton) {
     if (stage && artwork) {
       artwork.style.setProperty(
         "--pump-scale",
-        String(Math.min(1, stage.clientWidth / 460)),
+        String(Math.min(1.14, stage.clientWidth / 460)),
       );
     }
 
@@ -669,7 +669,7 @@ if (exportButton) {
     if (jarStage && jarArtwork) {
       jarArtwork.style.setProperty(
         "--jar-scale",
-        String(Math.min(1, jarStage.clientWidth / 398)),
+        String(Math.min(1.14, jarStage.clientWidth / 398)),
       );
     }
   }
@@ -1438,10 +1438,12 @@ if (exportButton) {
 
     wordmark.style.left = `${center}px`;
     wordmark.style.setProperty("--savings-wordmark-scale", String(scale));
-    bankArea.style.setProperty(
-      "--bank-scale",
-      String(Math.min(1, bankArea.clientWidth / 600)),
-    );
+    const bankScale = Math.min(1.14, bankArea.clientWidth / 600);
+    bankArea.style.setProperty("--bank-scale", String(bankScale));
+    const savingsLayout = bankArea.closest(".savings-layout");
+    if (savingsLayout) {
+      savingsLayout.style.setProperty("--bank-scale", String(bankScale));
+    }
   }
 
   function createGoalId() {
@@ -1911,10 +1913,12 @@ if (exportButton) {
     wordmark.style.left = `${wordmarkLeft}px`;
     wordmark.style.top = `${wordmarkTop}px`;
     wordmark.style.setProperty("--transactions-wordmark-scale", String(scale));
-    atmStage.style.setProperty(
-      "--atm-scale",
-      String(Math.min(1, atmStage.clientWidth / 468)),
-    );
+    const atmScale = Math.min(1.14, atmStage.clientWidth / 468);
+    atmStage.style.setProperty("--atm-scale", String(atmScale));
+    const transactionsLayout = atmStage.closest(".transactions-layout");
+    if (transactionsLayout) {
+      transactionsLayout.style.setProperty("--atm-scale", String(atmScale));
+    }
   }
 
   function persistTransactions(nextTransactions) {
@@ -2278,10 +2282,12 @@ if (exportButton) {
       "--bills-responsive-height",
       `${wordmarkTop + 160 * scale + 8}px`,
     );
-    machineStage.style.setProperty(
-      "--bills-machine-scale",
-      String(Math.min(1, machineStage.clientWidth / 468)),
-    );
+    const machineScale = Math.min(1.14, machineStage.clientWidth / 468);
+    machineStage.style.setProperty("--bills-machine-scale", String(machineScale));
+    const billsLayout = machineStage.closest(".bills-layout");
+    if (billsLayout) {
+      billsLayout.style.setProperty("--bills-machine-scale", String(machineScale));
+    }
   }
 
   function makeBillId() {

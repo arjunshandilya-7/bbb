@@ -678,7 +678,8 @@ button {
 
 .allowance-progress {
   display: grid;
-  width: 76%;
+  width: 100%;
+  max-width: 520px;
   gap: 7px;
   padding: 8px 12px;
   border: 1px solid rgba(241, 239, 234, 0.48);
@@ -741,6 +742,17 @@ button {
 
 .light-theme .quick-action {
   color: var(--ink);
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --card-height: clamp(240px, calc(50vh - 184px), 520px);
+    --card-header-height: clamp(56px, 6vh, 76px);
+  }
+
+  .dashboard {
+    width: min(100%, 1840px);
+  }
 }
 
 .destination-page {
@@ -1578,6 +1590,14 @@ button {
 
   .destination-page {
     padding: 24px 18px;
+  }
+}
+
+@media (max-width: 320px) {
+  .allowance-progress-summary {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
   }
 
   .destination-card {
@@ -2512,14 +2532,14 @@ button {
 
   .jar-caption {
     right: -12px;
-    top: calc(84.75% - 7px);
+    top: calc(84.75% - 27px);
     bottom: auto;
     left: -12px;
     font-size: 19px;
   }
 
   .jar-remaining {
-    top: calc(84.75% + 32px);
+    top: calc(84.75% + 12px);
     bottom: auto;
   }
 
@@ -5400,5 +5420,84 @@ button {
   .settings-currency-chevron {
     right: 12px;
     font-size: 20px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .refill-page,
+  .savings-page,
+  .transactions-page,
+  .bills-page,
+  .settings-page {
+    width: min(100%, 1680px);
+  }
+
+  .refill-layout {
+    width: min(100%, 1520px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .jar-stage {
+    width: min(100%, 460px);
+  }
+
+  .request-card {
+    width: min(100%, 460px);
+  }
+
+  .savings-layout {
+    width: min(100%, 1520px);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    column-gap: clamp(42px, 4vw, 70px);
+    margin: 16px auto 0;
+  }
+
+  .savings-bank-area {
+    width: min(690px, 100%);
+  }
+
+  .savings-panels {
+    height: calc(660px * var(--bank-scale, 1));
+    grid-template-rows: minmax(350px, 1.5fr) minmax(226px, 1fr);
+  }
+
+  .saving-goal-card,
+  .savings-tips-card {
+    height: 100%;
+  }
+
+  .saving-goal-list,
+  .savings-tips-list {
+    height: calc(100% - 68px);
+  }
+
+  .transactions-layout,
+  .bills-layout {
+    width: min(100%, 1520px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .transactions-atm-stage,
+  .bills-machine-stage {
+    width: min(100%, 535px);
+  }
+
+  .transaction-list-card {
+    height: calc(630px * var(--atm-scale, 1) - 22px);
+  }
+
+  .bills-checklist-card {
+    height: calc(642px * var(--bills-machine-scale, 1) - 34px);
+  }
+
+  .settings-layout {
+    width: min(100%, 1520px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-panel {
+    height: clamp(300px, 30vh, 360px);
   }
 }
