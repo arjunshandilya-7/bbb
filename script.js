@@ -329,6 +329,7 @@ if (exportButton) {
         income: "Income",
         books: "Books",
         groceries: "Groceries",
+        shopping: "Shopping",
         other: "Other",
       };
       const stored = window.localStorage.getItem("broke-but-brilliant.transactions.v1");
@@ -1669,6 +1670,7 @@ if (exportButton) {
     income: { label: "Income", icon: "assets/transactions-category-income.svg" },
     books: { label: "Books", icon: "assets/transactions-category-books.svg" },
     groceries: { label: "Groceries", icon: "assets/transactions-category-groceries.svg" },
+    shopping: { label: "Shopping", icon: "assets/transactions-icon.svg" },
     other: { label: "Other", icon: "assets/transactions-icon.svg" },
   };
 
@@ -2889,6 +2891,7 @@ if (exportButton) {
     income: "Income",
     books: "Books",
     groceries: "Groceries",
+    shopping: "Shopping",
     transport: "Transport",
     education: "Education",
     other: "Other",
